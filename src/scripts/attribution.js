@@ -63,10 +63,15 @@
       } catch (e) {}
       held = arriving;
     }
-    if (!held) return;
+    var tag = held ? (label(held.ref) || label(held.utm_campaign) || label(held.utm_source)) : "";
 
-    var tag = label(held.ref) || label(held.utm_campaign) || label(held.utm_source);
-    if (!tag) return;
+    // WHICH PAGE THE BUTTON WAS ON, as src=site-<page> (Trevor, 2026-12-11: Ops has to show
+    // which marketing pays off). Without it, everyone who came through this site and not
+    // through a tagged link counted as "no label", the same as someone who typed the app's
+    // address. The app reads ref first, so a video or referral label still wins; a link that
+    // already names its src (the calculators) keeps it.
+    var path = window.location.pathname.replace(/^\/+|\/+$/g, "");
+    var page = label(("site-" + (path ? path.split("/").pop() : "home")).slice(0, 32)) || "site";
 
     // Hand the label across the origin boundary in the link itself.
     var links = document.querySelectorAll('a[href^="https://dead-hand.app"]');
@@ -77,11 +82,13 @@
       } catch (e) {
         continue;
       }
-      if (url.searchParams.has("ref")) continue; // an explicit link wins
-      url.searchParams.set("ref", tag);
-      for (var k = 0; k < UTMS.length; k++) {
-        var carried = label(held[UTMS[k]]);
-        if (carried) url.searchParams.set(UTMS[k], carried);
+      if (!url.searchParams.has("src")) url.searchParams.set("src", page);
+      if (tag && !url.searchParams.has("ref")) { // an explicit link wins
+        url.searchParams.set("ref", tag);
+        for (var k = 0; k < UTMS.length; k++) {
+          var carried = label(held[UTMS[k]]);
+          if (carried) url.searchParams.set(UTMS[k], carried);
+        }
       }
       links[j].href = url.toString();
     }
