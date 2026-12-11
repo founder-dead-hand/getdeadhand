@@ -1,0 +1,71 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Calculator from "../../../components/Calculator.astro";
+import pageStyle from "../../../styles/pages/the-markup-service-call-break-even.css?raw";
+import calcStyle from "../../../styles/calc.css?raw";
+const jsonld = [
+String.raw`{
+    "@context":"https://schema.org","@type":"Article",
+    "headline":"Does Your Trip Fee Cover the Truck Roll?",
+    "description":"What a service call costs a trade shop before any paid work starts, and whether the trip fee covers it.",
+    "image":"https://getdeadhand.com/deadhand-share.png",
+    "author":{"@type":"Organization","name":"Dead Hand"},
+    "publisher":{"@type":"Organization","name":"Dead Hand","alternateName":"Friendly App LLC"},
+    "mainEntityOfPage":"https://getdeadhand.com/the-markup/service-call-break-even/"
+  }`,
+String.raw`{
+    "@context":"https://schema.org","@type":"BreadcrumbList",
+    "itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Dead Hand","item":"https://getdeadhand.com/"},
+      {"@type":"ListItem","position":2,"name":"The Markup","item":"https://getdeadhand.com/the-markup/"},
+      {"@type":"ListItem","position":3,"name":"Service Call Break-Even","item":"https://getdeadhand.com/the-markup/service-call-break-even/"}
+    ]
+  }`,
+];
+const meta = {
+  title: "Does Your Trip Fee Cover the Truck Roll?",
+  description: "A service call costs you the drive and the time on site before any paid work starts. Work out whether your trip fee covers it, with your own numbers.",
+  robots: "index, follow",
+  canonical: "https://getdeadhand.com/the-markup/service-call-break-even/",
+  ogTitle: "Does Your Trip Fee Cover the Truck Roll?",
+  ogDescription: "What a service call costs you before the customer says yes, and whether the trip fee pays for it.",
+  ogType: "article",
+  ogUrl: "https://getdeadhand.com/the-markup/service-call-break-even/",
+  ogImage: "https://getdeadhand.com/deadhand-share.png",
+  twitterCard: "summary_large_image",
+};
+---
+
+<Layout
+  {...meta}
+  jsonld={jsonld}
+  pageStyle={pageStyle + calcStyle}
+>
+<main class="wrap">
+    <div class="crumb"><a href="/">Dead Hand</a> &nbsp;/&nbsp; <a href="/the-markup/">The Markup</a> &nbsp;/&nbsp; Service Call Break-Even</div>
+    <h1>Does your trip fee cover the truck roll?</h1>
+    <p class="standfirst">A service call costs you money before the customer has agreed to anything. The trip fee is the only thing paying for that part.</p>
+    <p class="byline">The Markup &middot; Dead Hand</p>
+    <article>
+      <p>Every service call starts the same way. You drive over, you look at it, you work out a price, and only then does the customer say yes or no. That time costs you the same as any other hour on the clock. If they say no, the trip fee is all you get for it.</p>
+      <p>So the question is whether the fee covers the time. Put your own numbers in.</p>
+
+      <Calculator id="service" />
+
+      <p class="calc-how"><strong>How it's worked out.</strong> A truck roll here is the time a call takes before any paid work starts: the drive there and back, plus the time on site looking at the problem and writing the price. That time is charged at your cost per hour, which already has the truck, the fuel and the insurance inside it. The trip fee is set against that cost, and calls a week turns the gap on one call into a week.</p>
+
+      <h2>Where the cost per hour comes from</h2>
+      <p>The number that matters most here is the first one. If you don't know what an hour costs you, <a class="inline" href="/the-markup/shop-rate/#calculator">the shop rate article works it out</a> from your wage, your running costs and the hours you actually bill.</p>
+
+      <h2>What to do with the answer</h2>
+      <p>If the fee covers the truck roll, the call pays for itself whether or not it turns into work.</p>
+      <p>If it doesn't, the rest is coming from somewhere. On a call that turns into a job, it comes out of that job's profit. On a call that doesn't, it comes out of your pocket. There are three ways to close the gap: raise the fee, shorten the unpaid time, or leave the gap and make sure your hourly rate is carrying it. Which one fits your market is your call. The point is to pick one knowing the number.</p>
+
+      <div class="related">
+        <span class="lbl">More from The Markup</span>
+        <a href="/the-markup/shop-rate/"><div class="rt">What Should My Shop Rate Actually Be?</div><div class="rd">Building a billable hourly rate from your real overhead, not the competition's.</div></a>
+        <a href="/the-markup/price-a-job/"><div class="rt">How to Price a Trade Job Without Losing Money</div><div class="rd">The full picture &mdash; labor, materials, and the overhead most shops forget.</div></a>
+      </div>
+    </article>
+  </main>
+</Layout>

@@ -1,0 +1,3 @@
+# The shared pricing file and its table are fingerprinted. They are LF on every machine.
+src/lib/pricing-core.js text eol=lf
+test/pricing-core.cases.json text eol=lf

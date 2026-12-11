@@ -1,0 +1,73 @@
+---
+// One free calculator, inside an article. Which one is the `id`: markup, labor or service.
+//
+// The answer for the default numbers is worked out HERE, at build time, by the same function
+// the browser uses afterwards (src/lib/calc-view.js over src/lib/pricing-core.js). So the page
+// carries a real answer before any script runs, and the two cannot disagree.
+//
+// One hand-off under the result, using the number the shop just saw. Its link carries its own
+// src label. Nothing here stores anything, calls anything, or loads anything from elsewhere.
+import { CALCS } from "../lib/calc-view.js";
+
+const { id } = Astro.props;
+const c = CALCS[id];
+const first = c.view(c.defaults);
+---
+
+<section class="calc" id="calculator" data-calc={id} aria-label={c.title}>
+  <span class="lbl">{c.title}</span>
+  <div class="calc-in">
+    {c.fields.map((f) => (
+      <label class="calc-f">
+        <span class="calc-l">{f.label}</span>
+        <span class="calc-w">
+          {f.prefix && <span class="pfx" aria-hidden="true">{f.prefix}</span>}
+          <input type="number" inputmode="decimal" min="0" step="any" data-in={f.key} value={f.value} />
+          {f.suffix && <span class="sfx" aria-hidden="true">{f.suffix}</span>}
+        </span>
+      </label>
+    ))}
+  </div>
+  <div class="mathcard calc-out" aria-live="polite">
+    {first.rows.map((r) => (
+      <div class={r.tot ? "row tot" : "row"}><span data-k>{r.k}</span><b data-v>{r.v}</b></div>
+    ))}
+  </div>
+  <p class="calc-note" data-note hidden={!first.note}>{first.note}</p>
+  <div class="calc-hand" hidden={!first.handoff}>
+    <p data-hand>{first.handoff}</p>
+    <a href={c.link.href}>{c.link.text}</a>
+  </div>
+</section>
+
+<script>
+  import { CALCS } from "../lib/calc-view.js";
+
+  document.querySelectorAll("[data-calc]").forEach((root) => {
+    const c = CALCS[root.getAttribute("data-calc")];
+    if (!c) return;
+    const inputs = root.querySelectorAll("[data-in]");
+    const rows = root.querySelectorAll(".calc-out .row");
+    const note = root.querySelector("[data-note]");
+    const hand = root.querySelector("[data-hand]");
+    const handBox = root.querySelector(".calc-hand");
+
+    function paint() {
+      const typed = {};
+      inputs.forEach((i) => { typed[i.getAttribute("data-in")] = i.value; });
+      const v = c.view(typed);
+      v.rows.forEach((r, n) => {
+        const row = rows[n];
+        if (!row) return;
+        row.querySelector("[data-k]").textContent = r.k;
+        row.querySelector("[data-v]").textContent = r.v;
+      });
+      note.textContent = v.note || "";
+      note.hidden = !v.note;
+      hand.textContent = v.handoff || "";
+      handBox.hidden = !v.handoff;
+    }
+
+    inputs.forEach((i) => i.addEventListener("input", paint));
+  });
+</script>

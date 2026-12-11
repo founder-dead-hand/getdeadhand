@@ -3,6 +3,8 @@ import Layout from "../../../layouts/Layout.astro";
 import ShortVideo from "../../../components/ShortVideo.astro";
 import pageStyle from "../../../styles/pages/the-markup-margin-vs-markup.css?raw";
 import shortStyle from "../../../styles/short.css?raw";
+import Calculator from "../../../components/Calculator.astro";
+import calcStyle from "../../../styles/calc.css?raw";
 const jsonld = [
 String.raw`{
     "@context":"https://schema.org","@type":"Article",
@@ -39,13 +41,14 @@ const meta = {
 <Layout
   {...meta}
   jsonld={jsonld}
-  pageStyle={pageStyle + shortStyle}
+  pageStyle={pageStyle + shortStyle + calcStyle}
 >
 <main class="wrap">
     <div class="crumb"><a href="/">Dead Hand</a> &nbsp;/&nbsp; <a href="/the-markup/">The Markup</a> &nbsp;/&nbsp; Margin vs. Markup</div>
     <h1>Margin vs. markup, in plain English</h1>
     <p class="standfirst">They sound like the same thing. They are not the same number. And the gap between them is coming straight out of your pocket.</p>
     <p class="byline">The Markup &middot; Dead Hand</p>
+    <p class="jump"><a href="#calculator">Skip to the calculator &darr;</a></p>
     <article>
       <p>Here's a question that decides whether a busy year is a profitable one: when you "add 40%" to a part, are you making a 40% profit? Almost every tradesman says yes. Almost every tradesman is wrong, and the mistake is costing them real money on every ticket.</p>
 
@@ -87,6 +90,13 @@ const meta = {
         <span class="lbl">The one formula</span>
         <p>Price = Cost &divide; (1 &minus; margin). For a 40% margin: $100 &divide; 0.60 = <strong>$166.67</strong>. Add-40%-markup would have charged $140 and quietly handed back eleven points of profit.</p>
       </div>
+
+      <h2>Run it on your own number</h2>
+      <p>Put in what a part costs you and the percent you add to it. The first three lines are what that percent does today. The last three are what it would take to really keep that percent.</p>
+
+      <Calculator id="markup" />
+
+      <p class="calc-how"><strong>How it's worked out.</strong> Adding a percent on top is cost times one plus the percent. The real margin is the profit divided by that price. Pricing for a margin is cost divided by one minus the percent. Every price is rounded to the cent.</p>
 
       <p>On one part, eleven points is a few bucks. Across a year of jobs, on every part you touch, it's the difference between a shop that pays you and a shop you pay to keep open. It's the same overhead logic behind <a class="inline" href="/the-markup/shop-rate/">setting your shop rate</a> &mdash; the money's real, it's just quiet.</p>
 
