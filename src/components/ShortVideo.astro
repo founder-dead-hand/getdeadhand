@@ -1,0 +1,45 @@
+---
+// One YouTube Short inside a Markup article.
+//
+// NOTHING LOADS FROM YOUTUBE UNTIL IT IS TAPPED. The page carries a plain card drawn by the
+// site's own stylesheet: no YouTube script, frame, thumbnail or cookie. A tap swaps the card
+// for YouTube's privacy-enhanced (no-cookie) player, already playing. The site's security
+// headers allow that one player and nothing else from YouTube (netlify.toml, frame-src).
+//
+// A SCHEDULED SHORT STAYS OUT OF SIGHT UNTIL IT IS PUBLIC. `publicFrom` is the moment YouTube
+// Studio will make it public. Until then the card is rendered `hidden`, and the script shows
+// it only once the visitor's clock has passed that moment, so the page never offers a
+// private video and needs no rebuild on release day. Leave `publicFrom` out for a Short
+// that is already public.
+const { id, title, publicFrom = "" } = Astro.props;
+---
+
+<figure class="short" data-yt={id} data-from={publicFrom} hidden={publicFrom ? true : undefined}>
+  <button type="button" class="short-play" aria-label={"Play the video: " + title}>
+    <span class="short-icon" aria-hidden="true"></span>
+    <span class="short-title">{title}</span>
+  </button>
+</figure>
+
+<script>
+  document.querySelectorAll("figure.short[data-yt]").forEach((fig) => {
+    const from = fig.getAttribute("data-from");
+    if (from) {
+      const t = Date.parse(from);
+      if (!Number.isFinite(t) || Date.now() < t) return;
+      fig.hidden = false;
+    }
+    const btn = fig.querySelector(".short-play");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const id = fig.getAttribute("data-yt");
+      const f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&playsinline=1&rel=0";
+      f.title = btn.getAttribute("aria-label").replace("Play the video: ", "");
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      fig.replaceChildren(f);
+    }, { once: true });
+  });
+</script>

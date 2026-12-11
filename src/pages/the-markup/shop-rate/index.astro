@@ -1,6 +1,8 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
+import ShortVideo from "../../../components/ShortVideo.astro";
 import pageStyle from "../../../styles/pages/the-markup-shop-rate.css?raw";
+import shortStyle from "../../../styles/short.css?raw";
 const jsonld = [
 String.raw`{
     "@context":"https://schema.org","@type":"Article",
@@ -37,7 +39,7 @@ const meta = {
 <Layout
   {...meta}
   jsonld={jsonld}
-  pageStyle={pageStyle}
+  pageStyle={pageStyle + shortStyle}
 >
 <main class="wrap">
     <div class="crumb"><a href="/">Dead Hand</a> &nbsp;/&nbsp; <a href="/the-markup/">The Markup</a> &nbsp;/&nbsp; Shop Rate</div>
@@ -72,6 +74,8 @@ const meta = {
         <div class="row"><span>+ Profit margin</span><b>&rarr;</b></div>
         <div class="row tot"><span>Billable rate</span><b>~$180&ndash;$202</b></div>
       </div>
+
+      <ShortVideo id="EhVk8ruOKYU" title="What does your hourly rate actually clear?" />
 
       <p class="pull">The competition's rate isn't your answer. It's their guess at their own costs.</p>
 
