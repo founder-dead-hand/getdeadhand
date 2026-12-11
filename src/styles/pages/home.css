@@ -309,7 +309,8 @@ body {
 .pricing-price {
       font-family: var(--mono);
       font-size: 30px;
-      color: var(--red);
+      /* var(--label), not var(--red): the red measured 3.45:1 on black (auditor 1 rerun, 2026-12-11). */
+      color: var(--label);
       margin-bottom: 4px;
     }
 .pricing-price span { font-size: 13px; color: var(--dim); }
