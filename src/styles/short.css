@@ -1,0 +1,13 @@
+/* A YouTube Short inside a Markup article (src/components/ShortVideo.astro). Vertical, phone-
+   shaped, centred, never wider than a phone. The card before the tap is drawn here, with no
+   image from YouTube, so the page stays as fast as it was until someone asks for the video. */
+.short{margin:32px auto;max-width:320px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.short[hidden]{display:none}
+.short-play{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;cursor:pointer;border:0;color:#fff;
+  background:radial-gradient(120% 80% at 50% 35%,#1d1f22 0%,#0b0c0e 70%)}
+.short-play:hover .short-icon,.short-play:focus-visible .short-icon{background:#d6452f}
+.short-play:focus-visible{outline:2px solid var(--red-ink);outline-offset:-4px}
+.short-icon{width:72px;height:72px;border-radius:50%;background:var(--red);position:relative;transition:background .15s}
+.short-icon::after{content:"";position:absolute;left:29px;top:22px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #fff}
+.short-title{font-family:var(--display);font-size:26px;letter-spacing:.5px;line-height:1.1;text-align:center;max-width:240px}
+.short iframe{width:100%;height:100%;border:0;display:block}

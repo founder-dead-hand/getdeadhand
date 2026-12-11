@@ -1,6 +1,8 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
+import ShortVideo from "../../../components/ShortVideo.astro";
 import pageStyle from "../../../styles/pages/the-markup-write-an-estimate.css?raw";
+import shortStyle from "../../../styles/short.css?raw";
 const jsonld = [
 String.raw`{
     "@context":"https://schema.org","@type":"Article",
@@ -37,7 +39,7 @@ const meta = {
 <Layout
   {...meta}
   jsonld={jsonld}
-  pageStyle={pageStyle}
+  pageStyle={pageStyle + shortStyle}
 >
 <main class="wrap">
     <div class="crumb"><a href="/">Dead Hand</a> &nbsp;/&nbsp; <a href="/the-markup/">The Markup</a> &nbsp;/&nbsp; Writing an Estimate</div>
@@ -68,6 +70,8 @@ const meta = {
       <h2>How much detail to show</h2>
       <p>This is where shops go wrong in both directions. Itemize everything down to the last coupling and you've handed the customer a shopping list to price-check against Amazon and the next contractor, line by line. Show nothing but a single lump number and a nervous customer has nothing to hold onto, so they stall.</p>
       <p>The sweet spot is enough detail to make the number feel earned, and no more. Group your labor into one figure &mdash; you're selling the outcome, not your hourly. List the major materials or bundle them into a materials line. Never, ever break out your margin as a line; that's your business, not theirs. The customer should finish reading and think "that makes sense," not "let me go price a water heater myself." If you quote flat, our note on <a class="inline" href="/the-markup/flat-rate-vs-hourly/">flat rate vs. time and materials</a> covers how to package it.</p>
+
+      <ShortVideo id="V1vETfqKenA" title="Should you itemize your estimates?" publicFrom="2026-12-15T08:00:00-05:00" />
 
       <div class="callout">
         <span class="lbl">The line that saves you</span>
