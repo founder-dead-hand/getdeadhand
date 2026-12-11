@@ -1,0 +1,24 @@
+/* The free calculators inside The Markup articles. Added to a page's own CSS by that page.
+   Uses the tokens in global.css and the .mathcard the articles already carry. */
+.jump{font-family:var(--mono);font-size:12px;letter-spacing:1px;margin:-22px 0 36px}
+.jump a{color:#e0745f;text-underline-offset:3px}
+.jump a:hover{color:#fff}
+.calc{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:12px;padding:24px;margin:30px 0;scroll-margin-top:18px}
+.calc .lbl{font-family:var(--mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--red-ink);display:block;margin-bottom:16px}
+.calc-in{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.calc-f{display:block}
+.calc-l{display:block;font-size:14px;color:var(--dim);margin-bottom:6px;line-height:1.35}
+.calc-w{display:flex;align-items:center;background:#0b0c0e;border:1px solid var(--line);border-radius:8px;padding:0 12px}
+.calc-w:focus-within{border-color:var(--red-ink)}
+.calc-h{display:block;font-size:13px;color:var(--dimmer);margin-top:6px;line-height:1.4}
+.calc-w .pfx,.calc-w .sfx{font-family:var(--mono);font-size:16px;color:var(--dimmer)}
+.calc-w input{flex:1;min-width:0;width:100%;background:transparent;border:0;outline:0;color:#fff;font-family:var(--mono);font-size:18px;padding:12px 8px;font-variant-numeric:tabular-nums}
+.calc .mathcard{margin:20px 0 0}
+.calc .calc-note{color:var(--dim);font-size:15px;margin:14px 0 0}
+.calc-hand{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+.calc-hand p{margin-bottom:14px}
+.calc-hand a{display:inline-block;background:var(--red);color:#fff;font-family:var(--display);font-size:18px;letter-spacing:2px;padding:11px 24px;text-decoration:none;border-radius:2px}
+.calc-hand a:hover{filter:brightness(1.08)}
+.calc [hidden]{display:none}
+article p.calc-how{color:var(--dim);font-size:16px}
+@media(max-width:560px){.calc{padding:18px}.calc-in{grid-template-columns:1fr}.calc .mathcard{padding:14px 16px;font-size:14px}}

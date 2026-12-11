@@ -1,0 +1,500 @@
+{
+ "note": "Made by scripts/make-pricing-cases.mjs from pricing-core.js. Identical in the app repo and the site repo.",
+ "sha256": "cbae00e7e60f01d56aaed41ea37ed6810dd93c814f20ac71cc3f515489766842",
+ "cases": [
+  {
+   "fn": "round2",
+   "args": [
+    1.005
+   ],
+   "expect": 1
+  },
+  {
+   "fn": "round2",
+   "args": [
+    2.675
+   ],
+   "expect": 2.68
+  },
+  {
+   "fn": "round2",
+   "args": [
+    0.30000000000000004
+   ],
+   "expect": 0.3
+  },
+  {
+   "fn": "round2",
+   "args": [
+    -1.555
+   ],
+   "expect": -1.55
+  },
+  {
+   "fn": "round2",
+   "args": [
+    "12.345"
+   ],
+   "expect": 12.35
+  },
+  {
+   "fn": "round2",
+   "args": [
+    null
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "round2",
+   "args": [
+    166.66666666666669
+   ],
+   "expect": 166.67
+  },
+  {
+   "fn": "money",
+   "args": [
+    1234.5
+   ],
+   "expect": "$1,234.50"
+  },
+  {
+   "fn": "money",
+   "args": [
+    -5
+   ],
+   "expect": "-$5.00"
+  },
+  {
+   "fn": "money",
+   "args": [
+    0
+   ],
+   "expect": "$0.00"
+  },
+  {
+   "fn": "money",
+   "args": [
+    2211.52
+   ],
+   "expect": "$2,211.52"
+  },
+  {
+   "fn": "money",
+   "args": [
+    1999.999
+   ],
+   "expect": "$2,000.00"
+  },
+  {
+   "fn": "money",
+   "args": [
+    1234.5,
+    0
+   ],
+   "expect": "$1,235"
+  },
+  {
+   "fn": "calcSell",
+   "args": [
+    100,
+    40
+   ],
+   "expect": 166.67
+  },
+  {
+   "fn": "calcSell",
+   "args": [
+    200,
+    40
+   ],
+   "expect": 333.33
+  },
+  {
+   "fn": "calcSell",
+   "args": [
+    25,
+    50
+   ],
+   "expect": 50
+  },
+  {
+   "fn": "calcSell",
+   "args": [
+    150,
+    45
+   ],
+   "expect": 272.73
+  },
+  {
+   "fn": "calcSell",
+   "args": [
+    1999,
+    40
+   ],
+   "expect": 3331.67
+  },
+  {
+   "fn": "calcSell",
+   "args": [
+    12,
+    40
+   ],
+   "expect": 20
+  },
+  {
+   "fn": "calcSell",
+   "args": [
+    0,
+    40
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "calcSell",
+   "args": [
+    100,
+    0
+   ],
+   "expect": 100
+  },
+  {
+   "fn": "calcSell",
+   "args": [
+    100,
+    100
+   ],
+   "expect": 100
+  },
+  {
+   "fn": "sellAtMarkup",
+   "args": [
+    100,
+    40
+   ],
+   "expect": 140
+  },
+  {
+   "fn": "sellAtMarkup",
+   "args": [
+    12,
+    40
+   ],
+   "expect": 16.8
+  },
+  {
+   "fn": "sellAtMarkup",
+   "args": [
+    19.99,
+    33
+   ],
+   "expect": 26.59
+  },
+  {
+   "fn": "sellAtMarkup",
+   "args": [
+    0,
+    40
+   ],
+   "expect": 0
+  },
+  {
+   "fn": "sellAtMarkup",
+   "args": [
+    100,
+    0
+   ],
+   "expect": 100
+  },
+  {
+   "fn": "marginOfMarkup",
+   "args": [
+    20
+   ],
+   "expect": 16.7
+  },
+  {
+   "fn": "marginOfMarkup",
+   "args": [
+    30
+   ],
+   "expect": 23.1
+  },
+  {
+   "fn": "marginOfMarkup",
+   "args": [
+    40
+   ],
+   "expect": 28.6
+  },
+  {
+   "fn": "marginOfMarkup",
+   "args": [
+    50
+   ],
+   "expect": 33.3
+  },
+  {
+   "fn": "marginOfMarkup",
+   "args": [
+    66.7
+   ],
+   "expect": 40
+  },
+  {
+   "fn": "marginOfMarkup",
+   "args": [
+    100
+   ],
+   "expect": 50
+  },
+  {
+   "fn": "markupForMargin",
+   "args": [
+    40
+   ],
+   "expect": 66.7
+  },
+  {
+   "fn": "markupForMargin",
+   "args": [
+    50
+   ],
+   "expect": 100
+  },
+  {
+   "fn": "markupForMargin",
+   "args": [
+    35
+   ],
+   "expect": 53.8
+  },
+  {
+   "fn": "markupForMargin",
+   "args": [
+    100
+   ],
+   "expect": null
+  },
+  {
+   "fn": "markupVsMargin",
+   "args": [
+    {
+     "cost": 100,
+     "pct": 40
+    }
+   ],
+   "expect": {
+    "priceAtMarkup": 140,
+    "profitAtMarkup": 40,
+    "realMarginPct": 28.6,
+    "priceAtMargin": 166.67,
+    "profitAtMargin": 66.67,
+    "markupNeededPct": 66.7,
+    "shortPerSale": 26.67
+   }
+  },
+  {
+   "fn": "markupVsMargin",
+   "args": [
+    {
+     "cost": 12,
+     "pct": 40
+    }
+   ],
+   "expect": {
+    "priceAtMarkup": 16.8,
+    "profitAtMarkup": 4.8,
+    "realMarginPct": 28.6,
+    "priceAtMargin": 20,
+    "profitAtMargin": 8,
+    "markupNeededPct": 66.7,
+    "shortPerSale": 3.2
+   }
+  },
+  {
+   "fn": "markupVsMargin",
+   "args": [
+    {
+     "cost": 847.63,
+     "pct": 35
+    }
+   ],
+   "expect": {
+    "priceAtMarkup": 1144.3,
+    "profitAtMarkup": 296.67,
+    "realMarginPct": 25.9,
+    "priceAtMargin": 1304.05,
+    "profitAtMargin": 456.42,
+    "markupNeededPct": 53.8,
+    "shortPerSale": 159.75
+   }
+  },
+  {
+   "fn": "markupVsMargin",
+   "args": [
+    {
+     "cost": 100,
+     "pct": 120
+    }
+   ],
+   "expect": {
+    "priceAtMarkup": 220,
+    "profitAtMarkup": 120,
+    "realMarginPct": 54.5,
+    "priceAtMargin": null,
+    "profitAtMargin": null,
+    "markupNeededPct": null,
+    "shortPerSale": null
+   }
+  },
+  {
+   "fn": "markupVsMargin",
+   "args": [
+    {
+     "cost": 0,
+     "pct": 40
+    }
+   ],
+   "expect": null
+  },
+  {
+   "fn": "costPerHour",
+   "args": [
+    {
+     "wage": 36,
+     "burdenPct": 15,
+     "benefitsMonth": 600,
+     "hoursWorkedWeek": 40,
+     "hoursBilledWeek": 24,
+     "overheadMonth": 6500
+    }
+   ],
+   "expect": {
+    "laborPerHour": 45,
+    "overheadPerHour": 95,
+    "costPerHour": 140,
+    "unbilledHoursYear": 800
+   }
+  },
+  {
+   "fn": "costPerHour",
+   "args": [
+    {
+     "wage": 30,
+     "burdenPct": 12,
+     "benefitsMonth": 0,
+     "hoursWorkedWeek": 45,
+     "hoursBilledWeek": 30,
+     "overheadMonth": 4000
+    }
+   ],
+   "expect": {
+    "laborPerHour": 33.6,
+    "overheadPerHour": 48.8,
+    "costPerHour": 82.4,
+    "unbilledHoursYear": 750
+   }
+  },
+  {
+   "fn": "costPerHour",
+   "args": [
+    {
+     "wage": 41.17,
+     "burdenPct": 13.7,
+     "benefitsMonth": 455,
+     "hoursWorkedWeek": 44,
+     "hoursBilledWeek": 19.5,
+     "overheadMonth": 5210
+    }
+   ],
+   "expect": {
+    "laborPerHour": 49.29,
+    "overheadPerHour": 126.06,
+    "costPerHour": 175.35,
+    "unbilledHoursYear": 1225
+   }
+  },
+  {
+   "fn": "costPerHour",
+   "args": [
+    {
+     "wage": 36,
+     "burdenPct": 15,
+     "benefitsMonth": 600,
+     "hoursWorkedWeek": 24,
+     "hoursBilledWeek": 40,
+     "overheadMonth": 6500
+    }
+   ],
+   "expect": null
+  },
+  {
+   "fn": "serviceCall",
+   "args": [
+    {
+     "costPerHour": 140,
+     "driveMin": 30,
+     "onSiteMin": 30,
+     "tripFee": 95,
+     "callsPerWeek": 8
+    }
+   ],
+   "expect": {
+    "rollCost": 140,
+    "coveredPct": 68,
+    "shortPerCall": 45,
+    "shortPerWeek": 360
+   }
+  },
+  {
+   "fn": "serviceCall",
+   "args": [
+    {
+     "costPerHour": 140,
+     "driveMin": 30,
+     "onSiteMin": 30,
+     "tripFee": 150,
+     "callsPerWeek": 8
+    }
+   ],
+   "expect": {
+    "rollCost": 140,
+    "coveredPct": 107,
+    "shortPerCall": -10,
+    "shortPerWeek": -80
+   }
+  },
+  {
+   "fn": "serviceCall",
+   "args": [
+    {
+     "costPerHour": 113.49,
+     "driveMin": 40,
+     "onSiteMin": 25,
+     "tripFee": 75,
+     "callsPerWeek": 11
+    }
+   ],
+   "expect": {
+    "rollCost": 122.95,
+    "coveredPct": 61,
+    "shortPerCall": 47.95,
+    "shortPerWeek": 527.45
+   }
+  },
+  {
+   "fn": "serviceCall",
+   "args": [
+    {
+     "costPerHour": 140,
+     "driveMin": 0,
+     "onSiteMin": 0,
+     "tripFee": 95,
+     "callsPerWeek": 8
+    }
+   ],
+   "expect": null
+  }
+ ]
+}

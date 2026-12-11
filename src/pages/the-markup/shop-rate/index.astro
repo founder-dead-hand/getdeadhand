@@ -3,6 +3,8 @@ import Layout from "../../../layouts/Layout.astro";
 import ShortVideo from "../../../components/ShortVideo.astro";
 import pageStyle from "../../../styles/pages/the-markup-shop-rate.css?raw";
 import shortStyle from "../../../styles/short.css?raw";
+import Calculator from "../../../components/Calculator.astro";
+import calcStyle from "../../../styles/calc.css?raw";
 const jsonld = [
 String.raw`{
     "@context":"https://schema.org","@type":"Article",
@@ -39,13 +41,14 @@ const meta = {
 <Layout
   {...meta}
   jsonld={jsonld}
-  pageStyle={pageStyle + shortStyle}
+  pageStyle={pageStyle + shortStyle + calcStyle}
 >
 <main class="wrap">
     <div class="crumb"><a href="/">Dead Hand</a> &nbsp;/&nbsp; <a href="/the-markup/">The Markup</a> &nbsp;/&nbsp; Shop Rate</div>
     <h1>What should my shop rate actually be?</h1>
     <p class="standfirst">Not what the guy across town charges. That number tells you what he decided to survive on &mdash; it tells you nothing about what it costs to run your truck.</p>
     <p class="byline">The Markup &middot; Dead Hand</p>
+    <p class="jump"><a href="#calculator">Skip to the calculator &darr;</a></p>
     <article>
       <p>Ask ten contractors how they set their hourly rate and nine will tell you some version of "it's about what everyone around here charges." It's the most natural way to price and it's backwards. The competition's rate is the <em>last</em> number you should look at, because it's built on their costs, their overhead, and their tolerance for working cheap &mdash; none of which are yours.</p>
       <p>A billable rate that actually works gets built from the bottom up, in three layers.</p>
@@ -76,6 +79,10 @@ const meta = {
       </div>
 
       <ShortVideo id="EhVk8ruOKYU" title="What does your hourly rate actually clear?" />
+      <h2>Work out your own cost per hour</h2>
+      <p>That example is one shop. Put your own numbers in and the same three lines come out for you. It opens on the numbers behind the example. Running costs are the truck, fuel, insurance, tools, phone, licensing, software and accounting.</p>
+      <Calculator id="labor" />
+      <p class="calc-how"><strong>How it's worked out.</strong> Labor cost an hour is the wage, plus payroll taxes and workers' comp on it, plus benefits spread over the hours worked. Overhead an hour is a year of running costs, plus the pay for the hours you work and can't bill, divided by the hours you do bill. A year here is 50 working weeks. Add the two and you have what an hour has to bring in before there is any profit in it.</p>
 
       <p class="pull">The competition's rate isn't your answer. It's their guess at their own costs.</p>
 
@@ -90,7 +97,7 @@ const meta = {
 
       <div class="cta">
         <h2>Set your rate once. Let the tool defend it.</h2>
-        <p>Dead Hand carries your service, continuous, and overhead rates on every quote &mdash; so the floor you built is always in the number, even at the kitchen table.</p>
+        <p>Dead Hand carries your service-call, continuous and installation rates on every quote &mdash; so the floor you built is always in the number, even at the kitchen table.</p>
         <a href="https://dead-hand.app">Get Dead Hand</a>
       </div>
 
