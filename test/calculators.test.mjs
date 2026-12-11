@@ -96,3 +96,23 @@ test("the new page is in the sitemap and on The Markup's list", () => {
   assert.match(map, /<loc>https:\/\/getdeadhand\.com\/the-markup\/service-call-break-even\/<\/loc>/);
   assert.match(html("the-markup"), /href="\/the-markup\/service-call-break-even\/"/);
 });
+
+// Trevor's walkthrough, 2026-12-11: help lines only where people guess, and wording that
+// says only what the app does.
+test("help lines sit under the fields people guess at, and nowhere else", () => {
+  const labor = decode(html(PAGES.labor));
+  assert.ok(labor.includes("For one truck and tech: fuel, insurance, phone, software, rent."));
+  assert.ok(labor.includes("Hours a customer pays for."));
+  const service = decode(html(PAGES.service));
+  assert.ok(/<a class="inline" href="\/the-markup\/shop-rate\/#calculator">The cost per hour calculator works it out\.<\/a>/.test(service));
+  assert.equal(decode(html(PAGES.markup)).split('class="calc-h"').length - 1, 0);
+});
+
+test("the hand-offs claim only what the app does", () => {
+  const m = CALCS.markup.view({ cost: 100, pct: 40 });
+  assert.match(m.handoff, /prices your parts at the margin you set/);
+  assert.equal(m.rows[3].k, "Price for a real 40% margin");
+  assert.match(CALCS.markup.view({ cost: 100, pct: 120 }).note, /can only be a markup/);
+  assert.doesNotMatch(CALCS.service.view(CALCS.service.defaults).handoff, /add the fee/);
+  assert.match(CALCS.service.view(CALCS.service.defaults).handoff, /can bill the first hour at your service-call rate/);
+});

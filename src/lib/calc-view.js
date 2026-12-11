@@ -29,13 +29,16 @@ const laborFields = [
   { key: "wage", label: "Hourly wage", prefix: "$", value: 36 },
   { key: "burdenPct", label: "Payroll taxes and workers' comp", suffix: "%", value: 15 },
   { key: "benefitsMonth", label: "Benefits a month", prefix: "$", value: 600 },
-  { key: "overheadMonth", label: "Running costs a month", prefix: "$", value: 6500 },
+  { key: "overheadMonth", label: "Running costs a month", prefix: "$", value: 6500,
+    help: { text: "For one truck and tech: fuel, insurance, phone, software, rent." } },
   { key: "hoursWorkedWeek", label: "Hours worked a week", value: 40 },
-  { key: "hoursBilledWeek", label: "Hours billed a week", value: 24 },
+  { key: "hoursBilledWeek", label: "Hours billed a week", value: 24,
+    help: { text: "Hours a customer pays for." } },
 ];
 
 const serviceFields = [
-  { key: "costPerHour", label: "Your cost per hour", prefix: "$", value: 140 },
+  { key: "costPerHour", label: "Your cost per hour", prefix: "$", value: 140,
+    help: { text: "Don't know it? ", link: { href: "/the-markup/shop-rate/#calculator", text: "The cost per hour calculator works it out." } } },
   { key: "tripFee", label: "Your trip fee", prefix: "$", value: 95 },
   { key: "driveMin", label: "Drive there and back, in minutes", value: 30 },
   { key: "onSiteMin", label: "Minutes on site before paid work starts", value: 30 },
@@ -58,19 +61,19 @@ export const CALCS = {
           { k: "Price when you add it on top", v: ok ? money(r.priceAtMarkup) : DASH },
           { k: "Profit in that price", v: ok ? money(r.profitAtMarkup) : DASH },
           { k: "Your real margin", v: ok ? pct(r.realMarginPct) : DASH, tot: true },
-          { k: "Price that keeps the full percent", v: both ? money(r.priceAtMargin) : DASH },
+          { k: both ? "Price for a real " + pct(p) + " margin" : "Price for a real margin", v: both ? money(r.priceAtMargin) : DASH },
           { k: "Short on every sale", v: both ? money(r.shortPerSale) : DASH },
           { k: "Markup it takes to get there", v: both ? pct(r.markupNeededPct) : DASH },
         ],
         note: !ok
           ? "Put in a cost and a percent, both above zero."
           : !both
-            ? "A margin of 100% or more is not possible. There is always a cost inside the price."
+            ? "At 100% or more, this can only be a markup. A margin always stays under 100%."
             : "",
         // Only when the percent could have been meant as a margin. Nobody thought they
         // were making 120%.
         handoff: both
-          ? "You're making " + pct(r.realMarginPct) + " margin, not the " + pct(p) + " you thought. Dead Hand prices every job at the margin you set."
+          ? "You're making " + pct(r.realMarginPct) + " margin, not the " + pct(p) + " you thought. Dead Hand prices your parts at the margin you set."
           : "",
       };
     },
@@ -98,7 +101,7 @@ export const CALCS = {
             ? "Hours billed cannot be more than hours worked."
             : "Put in a wage and the hours, all above zero.",
         handoff: ok
-          ? "Your cost is " + money(r.costPerHour) + " an hour. Enter it in Dead Hand as Your cost per hour and it shows what each of your rates clears over it."
+          ? "Your cost is " + money(r.costPerHour) + " an hour. Enter it in Dead Hand as \"Your cost per hour\" and it shows what each of your rates clears over it."
           : "",
       };
     },
@@ -123,7 +126,7 @@ export const CALCS = {
         ],
         note: ok ? "" : "Put in your cost per hour and the minutes a call takes, above zero.",
         handoff: ok
-          ? "Your trip fee covers " + pct(r.coveredPct) + " of a truck roll. Dead Hand prices the job that follows from your own rates, and you can add the fee to the estimate."
+          ? "Your trip fee covers " + pct(r.coveredPct) + " of a truck roll. Dead Hand can bill the first hour at your service-call rate, so the trip is built into the price."
           : "",
       };
     },

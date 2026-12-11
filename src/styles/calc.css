@@ -10,6 +10,7 @@
 .calc-l{display:block;font-size:14px;color:var(--dim);margin-bottom:6px;line-height:1.35}
 .calc-w{display:flex;align-items:center;background:#0b0c0e;border:1px solid var(--line);border-radius:8px;padding:0 12px}
 .calc-w:focus-within{border-color:var(--red-ink)}
+.calc-h{display:block;font-size:13px;color:var(--dimmer);margin-top:6px;line-height:1.4}
 .calc-w .pfx,.calc-w .sfx{font-family:var(--mono);font-size:16px;color:var(--dimmer)}
 .calc-w input{flex:1;min-width:0;width:100%;background:transparent;border:0;outline:0;color:#fff;font-family:var(--mono);font-size:18px;padding:12px 8px;font-variant-numeric:tabular-nums}
 .calc .mathcard{margin:20px 0 0}
