@@ -3,7 +3,7 @@
 //
 // NOTHING LOADS FROM YOUTUBE UNTIL IT IS TAPPED. The page carries a plain card drawn by the
 // site's own stylesheet: no YouTube script, frame, thumbnail or cookie. A tap swaps the card
-// for YouTube's privacy-enhanced (no-cookie) player, already playing. The site's security
+// for YouTube's player, already playing (its no-cookie player asks some visitors to sign in). The site's security
 // headers allow that one player and nothing else from YouTube (netlify.toml, frame-src).
 //
 // A SCHEDULED SHORT STAYS OUT OF SIGHT UNTIL IT IS PUBLIC. `publicFrom` is the moment YouTube
@@ -34,7 +34,7 @@ const { id, title, publicFrom = "" } = Astro.props;
     btn.addEventListener("click", () => {
       const id = fig.getAttribute("data-yt");
       const f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&playsinline=1&rel=0";
+      f.src = "https://www.youtube.com/embed/" + encodeURIComponent(id) + "?autoplay=1&playsinline=1&rel=0";
       f.title = btn.getAttribute("aria-label").replace("Play the video: ", "");
       f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       f.allowFullscreen = true;

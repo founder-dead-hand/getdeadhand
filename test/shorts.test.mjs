@@ -4,7 +4,7 @@
 //   - each Short in its own article, once
 //   - nothing from YouTube on the page until a tap: no frame, image or script from it
 //   - a scheduled Short is hidden until the moment YouTube Studio makes it public
-//   - the only outside frame the site allows is YouTube's no-cookie player
+//   - the only outside frame the site allows is YouTube's player
 
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -28,7 +28,7 @@ for (const s of SHORTS) {
     // What a browser fetches or shows: markup, not the stylesheet's comments or the tap script.
     const withoutScripts = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "");
     assert.doesNotMatch(withoutScripts, /youtube|ytimg|<iframe/i);
-    assert.ok(/youtube-nocookie\.com\/embed\//.test(html), "the tap loads the no-cookie player");
+    assert.ok(/youtube\.com\/embed\//.test(html), "the tap loads YouTube's player");
     const fig = html.match(/<figure class="short"[\s\S]*?<\/figure>/)[0];
     assert.ok(Buffer.from(fig, "utf8").every((b) => b < 128), "ASCII only");
   });
@@ -51,10 +51,10 @@ test("the script shows a scheduled Short only after its moment", () => {
   assert.match(html.replace(/\s+/g, ""), /if\(!Number\.isFinite\((\w+)\)\|\|Date\.now\(\)<\1\)return/);
 });
 
-test("the only outside frame allowed is the no-cookie player", () => {
+test("the only outside frame allowed is YouTube's player", () => {
   const toml = fs.readFileSync(path.join(ROOT, "netlify.toml"), "utf8");
   const csp = toml.match(/Content-Security-Policy = "([^"]+)"/)[1];
   const frame = csp.split(";").map((x) => x.trim()).find((x) => x.startsWith("frame-src"));
-  assert.equal(frame, "frame-src https://www.youtube-nocookie.com");
+  assert.equal(frame, "frame-src https://www.youtube.com");
   assert.match(csp, /img-src 'self' data:/, "no image from YouTube is allowed, and none is used");
 });
