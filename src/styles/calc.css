@@ -20,4 +20,4 @@
 .calc-hand a:hover{filter:brightness(1.08)}
 .calc [hidden]{display:none}
 article p.calc-how{color:var(--dim);font-size:16px}
-@media(max-width:560px){.calc{padding:18px}.calc-in{grid-template-columns:1fr}}
+@media(max-width:560px){.calc{padding:18px}.calc-in{grid-template-columns:1fr}.calc .mathcard{padding:14px 16px;font-size:14px}}

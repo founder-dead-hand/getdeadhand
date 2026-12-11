@@ -123,7 +123,7 @@ export const CALCS = {
         ],
         note: ok ? "" : "Put in your cost per hour and the minutes a call takes, above zero.",
         handoff: ok
-          ? "Your trip fee covers " + pct(r.coveredPct) + " of a truck roll. In Dead Hand you can add a fee to any estimate."
+          ? "Your trip fee covers " + pct(r.coveredPct) + " of a truck roll. Dead Hand prices the job that follows from your own rates, and you can add the fee to the estimate."
           : "",
       };
     },
