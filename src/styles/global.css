@@ -23,6 +23,14 @@ header.top .brand .star{color:var(--red-ink);font-size:15px}
 header.top nav{display:flex;gap:18px}
 header.top nav a{font-family:var(--mono);font-size:12px;letter-spacing:1px;color:var(--dim);text-decoration:none;text-transform:uppercase}
 header.top nav a:hover{color:#fff}
+header.top .brand,header.top nav a{white-space:nowrap}
+header.top nav a{display:flex;align-items:center;min-height:44px}
+/* Phones: name on its own row, the three links on a second row under it. */
+@media(max-width:480px){
+  header.top .wrap{height:auto;flex-wrap:wrap;padding-top:12px}
+  header.top .brand{flex:0 0 100%;line-height:1.2}
+  header.top nav{flex:0 0 100%;justify-content:space-between;gap:10px}
+}
 body{font-size:18px;line-height:1.75}
 h1{font-family:var(--display);font-size:clamp(40px,6.5vw,72px);line-height:.95;letter-spacing:1px}
 h2{font-family:var(--display);font-size:clamp(24px,3.4vw,34px);line-height:1.06;letter-spacing:1px}
