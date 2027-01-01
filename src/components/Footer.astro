@@ -2,5 +2,12 @@
 // The one footer. Rendered by Layout on every route.
 // Carries the Handbuilt family standard: Friendly App LLC line, Security link,
 // and the Site by Handbuilt credit.
+//
+// The year is the calendar year in Eastern time, worked out when the site builds
+// (Netlify builds on UTC). It only changes when the site is rebuilt, so a rebuild
+// has to happen after January 1.
+const year = Number(
+  new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric' }).format(new Date()),
+);
 ---
-<footer><div class="wrap"><div class="frow"><a href="/" class="footer-mark-link" aria-label="Dead Hand &mdash; home"><img src="/deadhand-wordmark.webp" alt="" class="footer-mark" width="1024" height="272" /></a><nav class="footer-links"><a href="/">The App</a><a href="/the-book/">The Book</a><a href="/the-markup/">The Markup</a><a href="/security/">Security</a><a href="/calculator-privacy/">Privacy</a><a href="/calculator-terms/">Terms</a><a href="mailto:founder@getdeadhand.com">Contact</a></nav></div><div class="frow fbase"><span>&copy; 2026 Friendly App LLC, dba Dead Hand</span><span class="credit">Site by Handbuilt <a class="hb" href="https://handbuilt.works" target="_blank" rel="noopener" aria-label="Handbuilt &mdash; handbuilt.works"><img src="/handbuilt-hand.webp" width="200" height="183" alt="" decoding="async" /></a></span></div></div></footer>
+<footer><div class="wrap"><div class="frow"><a href="/" class="footer-mark-link" aria-label="Dead Hand &mdash; home"><img src="/deadhand-wordmark.webp" alt="" class="footer-mark" width="1024" height="272" /></a><nav class="footer-links"><a href="/">The App</a><a href="/the-book/">The Book</a><a href="/the-markup/">The Markup</a><a href="/security/">Security</a><a href="/calculator-privacy/">Privacy</a><a href="/calculator-terms/">Terms</a><a href="mailto:founder@getdeadhand.com">Contact</a></nav></div><div class="frow fbase"><span>&copy; {year} Friendly App LLC, dba Dead Hand</span><span class="credit">Site by Handbuilt <a class="hb" href="https://handbuilt.works" target="_blank" rel="noopener" aria-label="Handbuilt &mdash; handbuilt.works"><img src="/handbuilt-hand.webp" width="200" height="183" alt="" decoding="async" /></a></span></div></div></footer>
